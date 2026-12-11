@@ -16,7 +16,7 @@ when importing the repository.
 - Build Command: `pnpm run build` (from `vercel.json`)
 - Output Directory: leave empty/default
 - Install Command: leave default (Vercel detects pnpm from `pnpm-lock.yaml`)
-- Node.js version: `22.x` (from `package.json` → `engines`)
+- Node.js version: use the version selected in Vercel Project Settings (no `engines` override)
 
 ## 3. Add environment variables
 
