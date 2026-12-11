@@ -14,7 +14,7 @@ when importing the repository.
 
 - Framework Preset: **Other** (already forced with `"framework": null`)
 - Build Command: `pnpm run build` (from `vercel.json`)
-- Output Directory: leave empty/default
+- Output Directory: leave empty/default (forced to `null` in `vercel.json`)
 - Install Command: leave default (Vercel detects pnpm from `pnpm-lock.yaml`)
 - Node.js version: use the version selected in Vercel Project Settings (no `engines` override)
 

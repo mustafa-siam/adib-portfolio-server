@@ -3,6 +3,7 @@
   "version": 2,
   "framework": null,
   "buildCommand": "pnpm run build",
+  "outputDirectory": null,
   "functions": {
     "api/index.js": {
       "maxDuration": 30,
