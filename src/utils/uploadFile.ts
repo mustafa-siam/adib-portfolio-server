@@ -1,6 +1,6 @@
+import { randomUUID } from 'crypto';
 import { config } from '@/config/env';
 import { v2 as cloudinary, UploadApiResponse } from 'cloudinary';
-import { v4 as uuidv4 } from 'uuid';
 
 // Cloudinary Configuration
 cloudinary.config({
@@ -77,7 +77,7 @@ const generateUploadOptions = (
   fileName: string,
   customOptions?: UploadOptions
 ) => {
-  const uniqueId = uuidv4();
+  const uniqueId = randomUUID();
   const nameWithoutExt = fileName.split('.')[0];
   const publicId = `${nameWithoutExt}_${uniqueId}`;
   const folder = customOptions?.folder || `${fileType}_uploads`;
