@@ -1,0 +1,6 @@
+# Vercel requires a non-empty Output Directory (default: "public").
+# This backend serves everything through the Express function in api/index.js,
+# so this folder only exists to satisfy the build step and holds static CDN
+# files that should NOT be handled by Express.
+User-agent: *
+Disallow:

@@ -14,7 +14,7 @@ when importing the repository.
 
 - Framework Preset: **Other** (already forced with `"framework": null`)
 - Build Command: `pnpm run build` (from `vercel.json`)
-- Output Directory: leave empty/default (forced to `null` in `vercel.json`)
+- Output Directory: `public` (from `vercel.json`; the folder must NOT be empty)
 - Install Command: leave default (Vercel detects pnpm from `pnpm-lock.yaml`)
 - Node.js version: use the version selected in Vercel Project Settings (no `engines` override)
 
@@ -50,6 +50,14 @@ stricter setups).
 - `GET https://your-api.vercel.app/api/v1/projects` → project list
 - Update the frontend's `NEXT_PUBLIC_API_URL` to
   `https://your-api.vercel.app/api/v1` and redeploy the client.
+
+## Why `public/` exists
+
+Vercel's build step always requires a **non-empty Output Directory** (default
+`public`). This backend is served entirely by the Express function
+(`api/index.js` → `dist/`), so `public/` only holds static files that should be
+served from the CDN (`robots.txt`). Do not set the Output Directory to `dist`,
+otherwise Vercel serves your compiled server code as a static website.
 
 ## Notes and limits
 
