@@ -41,8 +41,11 @@ const handleClerkWebhook = catchAsync(async (req, res) => {
   let evt: WebhookEvent;
 
   try {
-    // Verify webhook signature
-    evt = wh.verify(JSON.stringify(req.body), {
+    // Verify the signature against the exact raw payload. Re-serializing
+    // req.body can change whitespace/key order and break Svix verification.
+    const payload = req.rawBody ? req.rawBody.toString('utf8') : JSON.stringify(req.body);
+
+    evt = wh.verify(payload, {
       'svix-id': svixId,
       'svix-timestamp': svixTimestamp,
       'svix-signature': svixSignature,

@@ -20,6 +20,10 @@ public/css/main.css
 coverage
 
 # API keys and secrets
+.env
+.env.local
+.env.*.local
+!.env.example
 
 # Dependency directory
 node_modules
